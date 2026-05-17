@@ -1,0 +1,433 @@
+---
+const name = 'Bedirhan Celayir';
+const linkedin = 'https://tr.linkedin.com/in/celayirbedirhan';
+const github = 'https://github.com/rokasta12';
+
+const experiences = [
+  {
+    role: 'Senior Software Engineer',
+    company: 'Codeway',
+    period: 'Present',
+    note: 'Current role focused on building and shipping software products.',
+  },
+  {
+    role: 'Product Engineer & Co-founder',
+    company: 'Jelylabs',
+    period: 'Started 2022',
+    note: 'Led product and engineering work across full-stack and mobile projects. Built apps with React Native, TypeScript, Next.js, tRPC, PostgreSQL, MySQL, Redis, Supabase, and AWS infrastructure.',
+  },
+  {
+    role: 'Web Developer',
+    company: 'Commencis',
+    period: '2021 — 2022',
+    note: 'Worked on finance and insurance products with React, TypeScript, React Native, and Cordova. Managed service integration communication with global insurance teams.',
+  },
+  {
+    role: 'Intern / Junior Backend Developer',
+    company: 'Softtech',
+    period: 'May 2020 — Aug 2020',
+    note: 'Developed banking services using Java Spring Boot and MySQL.',
+  },
+];
+
+const education = [
+  {
+    title: 'BSc, Electronics and Communication Engineering',
+    place: 'Istanbul Technical University',
+    period: '2016 — 2022',
+  },
+  {
+    title: 'Trendyol Frontend Bootcamp',
+    place: 'Frontend development, React, JavaScript',
+    period: '2021',
+  },
+  {
+    title: 'Commencis Cloud Camp',
+    place: 'Hands-on Amazon Web Services program',
+    period: '2022',
+  },
+];
+
+const skills = [
+  'TypeScript',
+  'JavaScript',
+  'React',
+  'React Native',
+  'Next.js',
+  'Node.js',
+  'GraphQL',
+  'tRPC',
+  'PostgreSQL',
+  'MySQL',
+  'Redis',
+  'AWS',
+  'Docker',
+  'Terraform',
+  'Figma',
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Career page for Bedirhan Celayir." />
+    <meta name="generator" content={Astro.generator} />
+    <title>Career — {name}</title>
+  </head>
+  <body>
+    <main>
+      <header class="topbar" aria-label="Site header">
+        <a class="name" href="/">{name}</a>
+        <nav aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/career" aria-current="page">Career</a>
+          <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        </nav>
+      </header>
+
+      <section class="hero" aria-labelledby="career-title">
+        <p class="kicker">Career</p>
+        <h1 id="career-title">Software engineering, products, and teams.</h1>
+        <p class="lead">
+          A short record of the teams, products, and tools I have worked with.
+        </p>
+        <div class="links">
+          <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={github} target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="experience-title">
+        <div class="section-head">
+          <p class="kicker">Experience</p>
+          <h2 id="experience-title">Timeline</h2>
+        </div>
+        <div class="timeline">
+          {
+            experiences.map((item) => (
+              <article class="entry">
+                <p class="period">{item.period}</p>
+                <div>
+                  <h3>{item.role}</h3>
+                  <p class="company">{item.company}</p>
+                  <p>{item.note}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="section split" aria-labelledby="education-title">
+        <div>
+          <p class="kicker">Education</p>
+          <h2 id="education-title">Learning</h2>
+          <div class="stack">
+            {
+              education.map((item) => (
+                <article class="mini-card">
+                  <p class="period">{item.period}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.place}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <div>
+          <p class="kicker">Skills</p>
+          <h2>Tools</h2>
+          <div class="skills">
+            {skills.map((skill) => <span>{skill}</span>)}
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>{name}</span>
+        <span>Software · Art · Photography</span>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0b0a;
+    --panel: #12110f;
+    --panel-strong: #181612;
+    --text: #f2eee7;
+    --muted: #9d9589;
+    --line: rgba(242, 238, 231, 0.12);
+    --line-strong: rgba(242, 238, 231, 0.22);
+    --accent: #d2ad72;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 18% 0%, rgba(210, 173, 114, 0.14), transparent 34rem),
+      radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.055), transparent 28rem),
+      var(--bg);
+    color: var(--text);
+  }
+
+  main {
+    width: min(1080px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 36px;
+  }
+
+  a { color: inherit; }
+
+  .topbar,
+  nav,
+  .links,
+  .section-head,
+  .entry,
+  .split,
+  footer {
+    display: flex;
+  }
+
+  .topbar,
+  .section-head,
+  footer {
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .name {
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  nav,
+  .links {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  nav a,
+  .links a {
+    border-radius: 999px;
+    color: #d8d0c4;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  nav a { padding: 8px 12px; }
+
+  .links {
+    margin-top: 28px;
+  }
+
+  .links a {
+    padding: 10px 14px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .hero {
+    margin-top: 28px;
+    padding: clamp(28px, 5vw, 56px);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    background: linear-gradient(145deg, rgba(18, 17, 15, 0.95), rgba(14, 13, 12, 0.76));
+    box-shadow: 0 40px 140px rgba(0, 0, 0, 0.32);
+  }
+
+  .kicker,
+  .period {
+    margin: 0;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  h1, h2, h3, p { margin: 0; }
+
+  h1,
+  h2,
+  h3 {
+    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-weight: 400;
+  }
+
+  h1 {
+    max-width: 840px;
+    margin-top: 18px;
+    font-size: clamp(50px, 8vw, 104px);
+    line-height: 0.92;
+    letter-spacing: -0.075em;
+  }
+
+  .lead {
+    max-width: 650px;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: clamp(18px, 2vw, 23px);
+    line-height: 1.55;
+  }
+
+  .section {
+    padding-top: 78px;
+  }
+
+  .section-head {
+    align-items: flex-end;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    margin-top: 10px;
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+  }
+
+  .timeline,
+  .stack {
+    display: grid;
+    gap: 14px;
+  }
+
+  .entry,
+  .mini-card {
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .entry {
+    align-items: flex-start;
+    gap: 28px;
+    padding: 24px;
+  }
+
+  .entry .period {
+    width: 170px;
+    flex: 0 0 auto;
+  }
+
+  h3 {
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .company {
+    margin-top: 8px;
+    color: var(--text);
+    font-size: 15px;
+  }
+
+  .entry p:last-child,
+  .mini-card p:last-child {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .split {
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .split > div {
+    flex: 1;
+  }
+
+  .mini-card {
+    padding: 20px;
+  }
+
+  .mini-card h3 {
+    margin-top: 12px;
+    font-size: 24px;
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .skills span {
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #d8d0c4;
+    font-size: 13px;
+  }
+
+  footer {
+    margin-top: 76px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  @media (max-width: 760px) {
+    main {
+      width: min(100% - 20px, 1080px);
+      padding-top: 10px;
+    }
+
+    .topbar,
+    .section-head,
+    .entry,
+    .split,
+    footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    nav {
+      width: 100%;
+      justify-content: space-between;
+      overflow-x: auto;
+    }
+
+    nav a { white-space: nowrap; }
+
+    .hero {
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 16vw, 72px);
+    }
+
+    .entry .period {
+      width: auto;
+    }
+  }
+</style>
